@@ -1,4 +1,3 @@
-
 package ma.est.hotelservices.service;
 
 import java.util.ArrayList;
@@ -18,10 +17,7 @@ public class RechercheService {
 
         List<Chambre> resultat = new ArrayList<>();
 
-        if (chambres == null
-                || demande == null
-                || !demande.datesValides()
-                || disponibiliteService == null) {
+        if (!parametresValides(chambres, demande, disponibiliteService)) {
             return resultat;
         }
 
@@ -33,6 +29,17 @@ public class RechercheService {
         }
 
         return resultat;
+    }
+
+    private boolean parametresValides(
+            List<Chambre> chambres,
+            Demande demande,
+            DisponibiliteService disponibiliteService) {
+
+        return chambres != null
+                && demande != null
+                && demande.datesValides()
+                && disponibiliteService != null;
     }
 
     public int convertirCapacite(String texte) {
