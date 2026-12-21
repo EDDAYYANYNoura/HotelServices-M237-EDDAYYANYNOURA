@@ -82,4 +82,17 @@ public class ReservationService {
         }
         return null;
     }
+    /**
+     * Annule une réservation (US-02) et retourne un message de confirmation ou d'erreur.
+     */
+    public String annulerReservation(String idReservation, String idActeur, boolean reception) {
+        Reservation reservation = trouver(idReservation);
+        if (reservation == null) {
+            return "Réservation introuvable : " + idReservation;
+        }
+        if (!annuler(idReservation, idActeur, reception)) {
+            return "Annulation impossible pour la réservation : " + idReservation;
+        }
+        return "Réservation annulée : " + idReservation;
+    }
 }
